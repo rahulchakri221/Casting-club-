@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Chandu Casting Club | Premiere Movie Casting Studio</title>
+
+  <!-- FAVICON (Chandu Casting Club Official Crescent-Moon Logo) -->
+  <link rel="icon" type="image/webp" href="logo.webp" />
+  <link rel="apple-touch-icon" href="logo.webp" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #060609;
+      --bg-card: #111118;
+      --crimson: #8f090d;
+      --gold: #d4af37;
+      --gold-bright: #ffe07d;
+      --text-main: #f5f5f7;
+      --text-muted: #9ca3af;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 18px;
+      background: rgba(6, 6, 9, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--gold);
+      background: #14141d;
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 900;
+      font-size: 0.95rem;
+      background: linear-gradient(135deg, #fff6d1, var(--gold), #b8860b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-actions { display: flex; gap: 8px; align-items: center; }
+
+    .btn-pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-gold-sm {
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold-bright);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+    }
+
+    .btn-wa-top {
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #fff;
+    }
+
+    /* ================= FULL-SCREEN PREMIERE VIDEO HERO ================= */
+    .video-hero {
+      position: relative;
+      width: 100%;
+      min-height: 100svh;
+      padding: 76px 14px 36px;
+      background: radial-gradient(circle at 50% 40%, rgba(212, 175, 55, 0.14) 0%, #050508 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .video-frame-shell {
+      position: relative;
+      width: 100%;
+      max-width: 1160px;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      border: 2.5px solid var(--gold);
+      box-shadow:
+        0 0 65px rgba(212, 175, 55, 0.35),
+        0 25px 70px rgba(0, 0, 0, 0.95);
+      overflow: hidden;
+      background: #000;
+    }
+
+    .video-frame-shell video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-hud-bar {
+      width: 100%;
+      max-width: 1160px;
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sound-btn {
+      background: linear-gradient(135deg, #a80c11, #191114);
+      border: 1.5px solid var(--gold-bright);
+      color: var(--gold-bright);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.45);
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-gold-main {
+      background: linear-gradient(135deg, #ffe07d, #d4af37, #a6760e);
+      color: #08080c;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* ================= SECTIONS COMMON ================= */
+    .section {
+      padding: 64px 18px;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .section-header { text-align: center; margin-bottom: 34px; }
+    .section-tag {
+      color: var(--gold);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.5rem, 3.5vw, 2.3rem);
+      margin-top: 6px;
+    }
+
+    /* ================= GALLERY & CELEBRITY MOMENTS ================= */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-card {
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.75);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold-bright);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 330px;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+    }
+
+    .gallery-card.wide-poster { grid-column: span 2; }
+    @media (max-width: 680px) {
+      .gallery-card.wide-poster { grid-column: span 1; }
+    }
+
+    .gallery-caption {
+      padding: 14px 16px;
+      background: linear-gradient(180deg, rgba(17,17,24,0.95), #09090e);
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .gallery-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+    }
+
+    .gallery-caption h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+
+    .gallery-caption p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= SERVICES & HUB ================= */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 16px;
+      padding: 24px 20px;
+    }
+
+    .service-card h3 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-bright);
+      font-size: 1.05rem;
+      margin: 10px 0 8px;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      line-height: 1.55;
+    }
+
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .hub-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: #07070b;
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #fff;
+      margin-top: 5px;
+      margin-bottom: 13px;
+    }
+
+    .btn-gold-full {
+      width: 100%;
+      padding: 12px;
+      border-radius: 999px;
+      border: none;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffe07d, #d4af37, #a6760e);
+      color: #08080c;
+      cursor: pointer;
+    }
+
+    .link-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: #08080d;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-bottom: 11px;
+    }
+
+    .mobile-dock {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 920;
+      display: flex;
+      justify-content: space-around;
+      background: rgba(6, 6, 9, 0.95);
+      border-top: 1px solid rgba(212, 175, 55, 0.35);
+      padding: 9px 6px;
+    }
+
+    .dock-item {
+      color: var(--gold-bright);
+      text-decoration: none;
+      font-size: 0.7rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 16px 80px;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.16);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="#" class="brand-wrap">
+      <img src="logo.webp" alt="Chandu Casting Club Logo" class="brand-logo" />
+      <span class="brand-title">CHANDU CASTING CLUB</span>
+    </a>
+    <div class="nav-actions">
+      <a href="#contact" class="btn-pill btn-gold-sm">🎬 Auditions</a>
+      <a href="https://wa.me/917674808090" target="_blank" class="btn-pill btn-wa-top">WhatsApp</a>
+    </div>
+  </nav>
+
+  <!-- ================= PREMIERE VIDEO HERO SECTION ================= -->
+  <header class="video-hero">
+    <div class="video-frame-shell">
+      <video id="premiereVideo" src="intro.mp4" poster="poster.png" autoplay muted loop playsinline></video>
+    </div>
+
+    <div class="video-hud-bar">
+      <button type="button" id="unmuteBtn" class="sound-btn" onclick="toggleVideoSound()">
+        🔊 Unmute Theater Sound & Cheers
+      </button>
+
+      <div class="hero-cta-group">
+        <button type="button" class="btn-pill btn-gold-sm" onclick="replayIntroVideo()">↻ Replay Intro</button>
+        <a href="https://wa.me/917674808090?text=Hello%20Chandu%20Casting%20Club%2C%20I%20want%20to%20apply%20for%20auditions." target="_blank" class="btn-gold-main">
+          📲 Submit Audition on WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= INDUSTRY COLLABORATIONS & STUDIO GALLERY ================= -->
+  <section class="section" id="gallery">
+    <div class="section-header">
+      <span class="section-tag">ON SET • STUDIO, AUDITIONS & CELEBRITIES</span>
+      <h2 class="section-title">Chandu Casting Club Moments</h2>
+    </div>
+
+    <div class="gallery-grid">
+      <!-- 1. Red Jacket Portrait -->
+      <div class="gallery-card">
+        <img src="chandu-1.jpg" alt="Casting Director Chandu" />
+        <div class="gallery-caption">
+          <span class="gallery-badge">FOUNDER & CASTING DIRECTOR</span>
+          <h4>Chandu</h4>
+          <p>Lead Casting Director — Tollywood & Pan-India Projects</p>
+        </div>
+      </div>
+
+      <!-- 2. Olive Jacket Portrait (1000488871_3.jpg) -->
+      <div class="gallery-card">
+        <img src="chandu-2.jpg" alt="Chandu Studio Look" />
+        <div class="gallery-caption">
+          <span class="gallery-badge">CREATIVE VISION</span>
+          <h4>Director's Lookbook</h4>
+          <p>Scouting fresh talent & crafting memorable screen characters</p>
+        </div>
+      </div>
+
+      <!-- 3. With Actor Subbaraju (1000488865_2.webp) -->
+      <div class="gallery-card">
+        <img src="celeb-1.webp" alt="Chandu with Actor Subbaraju" />
+        <div class="gallery-caption">
+          <span class="gallery-badge">TOLLYWOOD INDUSTRY CONNECT</span>
+          <h4>With Senior Actors</h4>
+          <p>Direct casting coordination with established Telugu film stars</p>
+        </div>
+      </div>
+
+      <!-- 4. Studio Clapboard Session (1000488868_2.webp) -->
+      <div class="gallery-card">
+        <img src="celeb-2.webp" alt="Chandu Casting Club Clapboard Session" />
+        <div class="gallery-caption">
+          <span class="gallery-badge">CHANDU CASTING CLUB STUDIO</span>
+          <h4>On-Floor Audition & Look Test</h4>
+          <p>Official screen-test & character selection sessions at our studio</p>
+        </div>
+      </div>
+
+      <!-- 5. Studio Talent Showcase (1000488867_2.webp) -->
+      <div class="gallery-card">
+        <img src="audition-1.webp" alt="Studio Artists & Fresh Faces" />
+        <div class="gallery-caption">
+          <span class="gallery-badge">TALENT SCOUTING & LAUNCHES</span>
+          <h4>Fresh Faces & Lead Talent</h4>
+          <p>Auditioning & launching aspiring actors for films, ads & web series</p>
+        </div>
+      </div>
+
+      <!-- 6. Official Studio Wall & Awards (1000488863.webp) -->
+      <div class="gallery-card">
+        <img src="studio-wall.webp" alt="Chandu Casting Club Studio Wall & Awards" />
+        <div class="gallery-caption">
+          <span class="gallery-badge">OFFICIAL AUDITION STUDIO</span>
+          <h4>Chandu Casting Club Wall & Honors</h4>
+          <p>Dedicated audition floor, clapboard setup & cinema awards showcase</p>
+        </div>
+      </div>
+
+      <!-- 7. Industry Milestone Collage Poster (1000488866_2.webp) -->
+      <div class="gallery-card wide-poster">
+        <img src="celeb-collage.webp" alt="Chandu Casting Manager Industry Journey" />
+        <div class="gallery-caption">
+          <span class="gallery-badge">PROVEN INDUSTRY TRACK RECORD</span>
+          <h4>Years of Film & Celebrity Casting Excellence</h4>
+          <p>Trusted by directors, producers & actors across South Indian cinema • Direct Contact: +91 7674808090</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CASTING SERVICES ================= -->
+  <section class="section" id="services">
+    <div class="section-header">
+      <span class="section-tag">CHANDU CASTING CLUB</span>
+      <h2 class="section-title">Cinema Casting & Talent Services</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div>🎬</div>
+        <h3>Feature Film & Web Series Casting</h3>
+        <p>Lead heroes, heroines, antagonists, and ensemble character casting for Tollywood & Pan-India cinema.</p>
+      </div>
+      <div class="service-card">
+        <div>🎥</div>
+        <h3>Auditions & Screen Tests</h3>
+        <p>Camera look-tests, scene rehearsals, and monologue auditions directly supervised by Casting Director Chandu.</p>
+      </div>
+      <div class="service-card">
+        <div>🌟</div>
+        <h3>Fresh Face Launches</h3>
+        <p>Scouting raw talent from every district and preparing actor portfolios for silver-screen debuts.</p>
+      </div>
+      <div class="service-card">
+        <div>🤝</div>
+        <h3>Pan-India Artist Coordination</h3>
+        <p>Complete shoot scheduling, artist management, and production casting execution.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AUDITION & ALL OFFICIAL LINKS ================= -->
+  <section class="section" id="contact">
+    <div class="section-header">
+      <span class="section-tag">DIRECT STUDIO ACCESS</span>
+      <h2 class="section-title">Apply for Auditions & Official Links</h2>
+    </div>
+
+    <div class="hub-grid">
+      <div class="hub-card">
+        <h3 style="font-family:'Cinzel',serif; color:var(--gold-bright); margin-bottom:12px;">Send Audition on WhatsApp</h3>
+        <label style="font-size:0.78rem; color:var(--gold-bright);">Your Full Name</label>
+        <input type="text" id="actorName" class="form-control" placeholder="Enter your name" />
+
+        <label style="font-size:0.78rem; color:var(--gold-bright);">Age & City</label>
+        <input type="text" id="actorCity" class="form-control" placeholder="e.g., 23, Hyderabad" />
+
+        <label style="font-size:0.78rem; color:var(--gold-bright);">Role Category</label>
+        <select id="actorRole" class="form-control">
+          <option>Lead Hero / Heroine</option>
+          <option>Character / Supporting Artist</option>
+          <option>Fresh Face / Debutant</option>
+          <option>Child Artist</option>
+          <option>Production / Casting Inquiry</option>
+        </select>
+
+        <button type="button" class="btn-gold-full" onclick="sendWhatsAppAudition()">
+          📲 Send Profile to +91 7674808090
+        </button>
+      </div>
+
+      <div class="hub-card">
+        <h3 style="font-family:'Cinzel',serif; color:var(--gold-bright); margin-bottom:12px;">Official Pages & Location</h3>
+
+        <a href="https://wa.me/917674808090" target="_blank" class="link-row">
+          <span>💬 WhatsApp Official: +91 7674808090</span>
+          <span>↗</span>
+        </a>
+
+        <a href="https://www.instagram.com/chandu_casting_director?hvrq=bnB6aXA0cDZwbnMx" target="_blank" class="link-row">
+          <span>📸 Instagram: @chandu_casting_director</span>
+          <span>↗</span>
+        </a>
+
+        <a href="https://share.google/wrVcNy9vwOSCqqMIw" target="_blank" class="link-row">
+          <span>⭐ Google Official Profile & Updates</span>
+          <span>↗</span>
+        </a>
+
+        <a href="https://maps.app.goo.gl/5xEizBfTDpNUAYo69" target="_blank" class="link-row">
+          <span>📍 Studio Location (Google Maps)</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p style="color:var(--gold-bright); font-weight:700;">CHANDU CASTING CLUB</p>
+    <p>Casting Director: Chandu • +91 7674808090 • @chandu_casting_director</p>
+  </footer>
+
+  <div class="mobile-dock">
+    <a href="https://wa.me/917674808090" target="_blank" class="dock-item">💬<span>WhatsApp</span></a>
+    <a href="https://www.instagram.com/chandu_casting_director?hvrq=bnB6aXA0cDZwbnMx" target="_blank" class="dock-item">📸<span>Instagram</span></a>
+    <a href="https://share.google/wrVcNy9vwOSCqqMIw" target="_blank" class="dock-item">⭐<span>Google</span></a>
+    <a href="https://maps.app.goo.gl/5xEizBfTDpNUAYo69" target="_blank" class="dock-item">📍<span>Location</span></a>
+  </div>
+
+  <script>
+    const vid = document.getElementById('premiereVideo');
+    const unmuteBtn = document.getElementById('unmuteBtn');
+
+    function toggleVideoSound() {
+      if (vid.muted) {
+        vid.muted = false;
+        vid.play();
+        unmuteBtn.textContent = '🔊 Sound ON (Tap to Mute)';
+      } else {
+        vid.muted = true;
+        unmuteBtn.textContent = '🔇 Unmute Theater Sound & Cheers';
+      }
+    }
+
+    function replayIntroVideo() {
+      vid.currentTime = 0;
+      vid.play();
+    }
+
+    function sendWhatsAppAudition() {
+      const name = document.getElementById('actorName').value.trim() || 'Artist';
+      const city = document.getElementById('actorCity').value.trim() || 'Not specified';
+      const role = document.getElementById('actorRole').value;
+      const text = `Hello Chandu Casting Club,%0A*Name:* ${encodeURIComponent(name)}%0A*Age & City:* ${encodeURIComponent(city)}%0A*Category:* ${encodeURIComponent(role)}%0AI want to submit my audition profile.`;
+      window.open(`https://wa.me/917674808090?text=${text}`, '_blank');
+    }
+  </script>
+</body>
+</html>
